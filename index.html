@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smakokava — Кав'ярня теплої хвилі</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="logo"><span class="logo__blue">Smako</span><span class="logo__yellow">kava</span></a>
+
+            <nav class="nav" id="nav-menu">
+                <a href="#gallery" class="nav__link">Атмосфера</a>
+                <a href="#menu" class="nav__link">Меню</a>
+                <a href="#contacts" class="nav__link">Контакти</a>
+            </nav>
+            <button class="btn btn--outline" id="open-modal">Забронювати столик</button>
+            <button class="burger" id="burger-btn" aria-label="Меню">☰</button>
+        </div>
+    </header>
+
+    <!-- Перший екран (Hero) -->
+    <section class="hero">
+        <div class="container hero__content">
+            <h1 class="hero__title">Справжня спешелті кава у ритмі твого міста</h1>
+            <p class="hero__subtitle">Свіже обсмаження, авторські десерти та затишна атмосфера для роботи чи зустрічей.</p>
+            <div class="hero__actions">
+                <a href="#menu" class="btn btn--primary">Переглянути меню</a>
+                <a href="#gallery" class="btn btn--text">Подивитися інтер'єр →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Фотогалерея -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наша атмосфера</h2>
+            <div class="gallery__grid">
+                <div class="gallery__item gallery__item--large">
+                    <img src="img/1.jpg" alt="Затишний інтерєр кав'ярні Smakokava">
+                </div>
+                <div class="gallery__item">
+                    <img src="img/2.jpg" alt="Приготування спешелті кави">
+                </div>
+                <div class="gallery__item">
+                    <img src="img/3.jpg" alt="Лате-арт у чашці">
+                </div>
+                <div class="gallery__item">
+                    <img src="img/4.jpg" alt="Свіжі круасани та випічка">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок Меню -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            
+            <!-- Перемикач категорій -->
+            <div class="menu__tabs">
+                <button class="tab-btn active" data-category="all">Усе меню</button>
+                <button class="tab-btn" data-category="coffee">Кава та напої</button>
+                <button class="tab-btn" data-category="dessert">Десерти</button>
+            </div>
+
+            <div class="menu__grid">
+                <!-- Кава -->
+                <div class="menu-card" data-category="coffee">
+                    <div class="menu-card__top">
+                        <h3>Флет Вайт</h3>
+                        <span class="price">85 ₴</span>
+                    </div>
+                    <p>Подвійний еспресо з ніжною молочною пінкою. Ідеальний баланс смаку.</p>
+                </div>
+                <div class="menu-card" data-category="coffee">
+                    <div class="menu-card__top">
+                        <h3>Фільтр-кава (Ефіопія)</h3>
+                        <span class="price">75 ₴</span>
+                    </div>
+                    <p>Легкий, яскравий напій з нотками бергамоту, жасмину та цитрусових.</p>
+                </div>
+                <div class="menu-card" data-category="coffee">
+                    <div class="menu-card__top">
+                        <h3>Матча Лате</h3>
+                        <span class="price">110 ₴</span>
+                    </div>
+                    <p>Церемоніальний японський зелений чай на класичному або рослинному молоці.</p>
+                </div>
+
+                <!-- Десерти -->
+                <div class="menu-card" data-category="dessert">
+                    <div class="menu-card__top">
+                        <h3>Баскський чизкейк</h3>
+                        <span class="price">135 ₴</span>
+                    </div>
+                    <p>Ніжний вершковий десерт з карамелізованою скоринкою без тіста.</p>
+                </div>
+                <div class="menu-card" data-category="dessert">
+                    <div class="menu-card__top">
+                        <h3>Мигдалевий круасан</h3>
+                        <span class="price">115 ₴</span>
+                    </div>
+                    <p>Хрустке листкове тісто з франжипаном та мигдалевими пластівцями.</p>
+                </div>
+                <div class="menu-card" data-category="dessert">
+                    <div class="menu-card__top">
+                        <h3>Брауні з морською сіллю</h3>
+                        <span class="price">95 ₴</span>
+                    </div>
+                    <p>Насичений шоколадний десерт з вологою серединкою та легкою солоністю.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Підвал (Контакти) -->
+    <footer class="footer" id="contacts">
+        <div class="container footer__content">
+            <div>
+                <a href="#" class="logo logo--light"><span class="logo__blue">Smako</span><span class="logo__yellow">kava</span></a>
+                <p>м. Київ, вул. Велика Васильківська, 12</p>
+                <p><a href="tel:+380938379085" style="color: inherit; text-decoration: none;">+38 (093) 837-90-85</a></p>
+
+            </div>
+            <div>
+                <p>Пн–Пт: 08:00 – 21:00</p>
+                <p>Сб–Нд: 09:00 – 22:00</p>
+                <p style="margin-top: 12px; font-size: 0.85em; opacity: 0.8;">
+                    Розробка сайту: <a href="https://t.me/+ZmVjItVAxgA1MzJi" target="_blank" style="color: inherit; text-decoration: underline;">Замовити такий же сайт</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+        <!-- Модальне вікно бронювання -->
+    <div class="modal" id="booking-modal">
+        <div class="modal__content">
+            <button class="modal__close" id="close-modal">&times;</button>
+            <h3>Бронювання столика</h3>
+            <form id="booking-form" class="form">
+                <input type="text" name="name" placeholder="Ваше ім'я" required>
+                <input type="tel" name="phone" placeholder="+38 (0__) ___-__-__" required>
+                <input type="time" name="time" required>
+                <button type="submit" class="btn btn--primary">Підтвердити бронь</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
