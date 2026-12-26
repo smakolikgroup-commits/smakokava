@@ -24,22 +24,41 @@ modal.addEventListener('click', (e) => {
 bookingForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    const formData = new FormData(bookingForm);
+
+    // Honeypot-пастка для спам-ботів
+    if (formData.get('website')) {
+        bookingForm.reset();
+        modal.classList.remove('active');
+        return;
+    }
+
+    // Очищення пробілів по краях
+    const name = (formData.get('name') || '').trim();
+    const phone = (formData.get('phone') || '').trim();
+    const time = (formData.get('time') || '').trim();
+
+    // Базова клієнтська валідація
+    if (name.length < 2 || name.length > 50) {
+        alert('Будь ласка, введіть коректне ім’я (від 2 до 50 символів).');
+        return;
+    }
+
+    const digitsOnly = phone.replace(/\D/g, '');
+    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+        alert('Будь ласка, введіть коректний номер телефону.');
+        return;
+    }
+
     const submitBtn = bookingForm.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
     submitBtn.textContent = 'Відправляємо...';
     submitBtn.disabled = true;
 
-    const formData = new FormData(bookingForm);
-    const data = {
-        name: formData.get('name'),
-        phone: formData.get('phone'),
-        time: formData.get('time')
-    };
+    const data = { name, phone, time };
 
     try {
-        // Після деплою бекенду в хмару заміниш цю адресу на бойовий URL
-        const response = await fetch('https://smakokava-api.onrender.com/api/book', {
-
+        const response = await fetch('https://smakokava-api.onrender.com/booking', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -51,12 +70,13 @@ bookingForm.addEventListener('submit', async (e) => {
             alert('Дякуємо! Ваш столик успішно заброньовано. Чекаємо на вас у Smakokava!');
             bookingForm.reset();
             modal.classList.remove('active');
+        } else if (response.status === 429) {
+            alert('Забагато спроб бронювання. Будь ласка, зачекайте кілька хвилин.');
         } else {
-            alert('Виникла помилка при бронюванні. Спробуйте ще раз.');
+            alert('Виникла помилка при бронюванні. Перевірте правильність даних і спробуйте ще раз.');
         }
     } catch (error) {
-        console.error('Помилка відправки:', error);
-        alert('Немає зв’язку з сервером. Перевірте, чи запущений FastAPI.');
+        alert('Немає зв’язку з сервером. Спробуйте за хвилину або зателефонуйте нам.');
     } finally {
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
