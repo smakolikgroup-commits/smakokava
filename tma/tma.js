@@ -33,8 +33,8 @@ async function loadProfile(attempt = 1) {
   try {
     const res = await fetch(`${API_BASE_URL}/api/tma/me`, { headers: authHeaders() });
     if (!res.ok) {
-      badge.textContent = `Помилка /me: ${res.status}`;
-      if (attempt < 4) setTimeout(() => loadProfile(attempt + 1), 8000);
+      const errData = await res.json().catch(() => ({}));
+      badge.textContent = errData.detail || `Помилка: ${res.status}`;
       return;
     }
     userProfile = await res.json();
@@ -48,9 +48,6 @@ async function loadProfile(attempt = 1) {
     if (attempt < 4) setTimeout(() => loadProfile(attempt + 1), 8000);
   }
 }
-
-
-   
 
 function updateLoyaltyUI() {
   const stamps = userProfile.bonus_stamps || 0;
@@ -75,13 +72,12 @@ function updateLoyaltyUI() {
     document.getElementById("nav-barista-btn").style.display = "flex";
   }
 }
-
 async function loadMenu(attempt = 1) {
   const container = document.getElementById("menu-container");
   if (attempt === 1) {
     container.textContent = "Завантаження меню...";
   } else {
-    container.textContent = `Пробуджуємо сервер кав'ярні (спроба ${attempt}/4)...`;
+    container.textContent = `Пробуджуємо сервер (спроба ${attempt}/4)...`;
   }
 
   try {
@@ -132,7 +128,7 @@ async function loadMenu(attempt = 1) {
     if (attempt < 4) {
       setTimeout(() => loadMenu(attempt + 1), 8000);
     } else {
-      container.textContent = `Помилка завантаження (${e.message}). Натисніть Reload Page.`;
+      container.textContent = `Помилка завантаження (${e.message}).`;
     }
   }
 }
@@ -161,7 +157,6 @@ function updateCartBadge() {
   const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
   document.getElementById("nav-cart-label").textContent = totalCount > 0 ? `Кошик (${totalCount})` : "Кошик";
 }
-
 function renderCart() {
   const container = document.getElementById("cart-items");
   const form = document.getElementById("order-form");
