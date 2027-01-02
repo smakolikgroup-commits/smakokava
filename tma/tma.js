@@ -2,7 +2,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-const API_BASE_URL = "https://onrender.com";
+const API_BASE_URL = "https://smakokava-api.onrender.com";
 
 let userProfile = { bonus_stamps: 0, qr_token: "", role: "client" };
 let cart = [];
