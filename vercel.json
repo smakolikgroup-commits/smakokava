@@ -1,4 +1,14 @@
 {
+  "rewrites": [
+    {
+      "source": "/tma",
+      "destination": "/tma/index.html"
+    },
+    {
+      "source": "/tma/",
+      "destination": "/tma/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/((?!tma(?:/|$)).*)",
