@@ -24,17 +24,33 @@ function switchTab(tabName, btn) {
   if (tabName === "cart") renderCart();
 }
 
-async function loadProfile() {
-  if (!tg.initData) return;
+async function loadProfile(attempt = 1) {
+  const badge = document.getElementById("header-stamps");
+  if (!tg.initData) {
+    badge.textContent = "Немає initData";
+    return;
+  }
   try {
     const res = await fetch(`${API_BASE_URL}/api/tma/me`, { headers: authHeaders() });
-    if (!res.ok) return;
+    if (!res.ok) {
+      badge.textContent = `Помилка /me: ${res.status}`;
+      if (attempt < 4) setTimeout(() => loadProfile(attempt + 1), 8000);
+      return;
+    }
     userProfile = await res.json();
     updateLoyaltyUI();
+
+    if (userProfile.role !== "admin" && userProfile.role !== "barista") {
+      badge.textContent = `ID: ${userProfile.tg_id} (${userProfile.role})`;
+    }
   } catch (e) {
-    console.error("Помилка профілю:", e);
+    badge.textContent = "Сервер спить...";
+    if (attempt < 4) setTimeout(() => loadProfile(attempt + 1), 8000);
   }
 }
+
+
+   
 
 function updateLoyaltyUI() {
   const stamps = userProfile.bonus_stamps || 0;
@@ -60,10 +76,17 @@ function updateLoyaltyUI() {
   }
 }
 
-async function loadMenu() {
+async function loadMenu(attempt = 1) {
   const container = document.getElementById("menu-container");
+  if (attempt === 1) {
+    container.textContent = "Завантаження меню...";
+  } else {
+    container.textContent = `Пробуджуємо сервер кав'ярні (спроба ${attempt}/4)...`;
+  }
+
   try {
     const res = await fetch(`${API_BASE_URL}/api/tma/menu`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     container.innerHTML = "";
 
@@ -106,7 +129,11 @@ async function loadMenu() {
       });
     });
   } catch (e) {
-    container.textContent = "Не вдалося завантажити меню. Перевірте з'єднання.";
+    if (attempt < 4) {
+      setTimeout(() => loadMenu(attempt + 1), 8000);
+    } else {
+      container.textContent = `Помилка завантаження (${e.message}). Натисніть Reload Page.`;
+    }
   }
 }
 
