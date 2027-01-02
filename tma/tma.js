@@ -2,10 +2,9 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-// ВКАЖИ ТУТ РЕАЛЬНИЙ URL ТВОГО БЕКЕНДУ НА RENDER
 const API_BASE_URL = "https://smakokava-api.onrender.com";
 
-let userProfile = { bonus_stamps: 0, qr_token: "" };
+let userProfile = { bonus_stamps: 0, qr_token: "", role: "client" };
 let cart = [];
 
 function authHeaders() {
@@ -54,6 +53,10 @@ function updateLoyaltyUI() {
   qrContainer.innerHTML = "";
   if (userProfile.qr_token) {
     new QRCode(qrContainer, { text: userProfile.qr_token, width: 170, height: 170 });
+  }
+
+  if (userProfile.role === "admin" || userProfile.role === "barista") {
+    document.getElementById("nav-barista-btn").style.display = "flex";
   }
 }
 
@@ -244,6 +247,44 @@ async function submitOrder() {
   } finally {
     btn.disabled = false;
   }
+}
+
+function openQrScanner(redeemFreeCoffee) {
+  if (!tg.showScanQrPopup) {
+    tg.showAlert("Сканер QR доступний лише в мобільному додатку Telegram.");
+    return;
+  }
+
+  tg.showScanQrPopup({ text: "Наведіть камеру на QR-код гостя" }, async (qrText) => {
+    tg.closeScanQrPopup();
+    const resultBox = document.getElementById("scan-result");
+    resultBox.textContent = "Перевірка коду...";
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/tma/barista/scan-qr`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({
+          qr_token: qrText,
+          redeem_free_coffee: redeemFreeCoffee
+        })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        resultBox.style.color = "#ef4444";
+        resultBox.textContent = `❌ ${data.detail || "Помилка сканування"}`;
+      } else {
+        resultBox.style.color = "#10b981";
+        resultBox.textContent = `✅ ${data.guest_name}: ${data.message}`;
+        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+      }
+    } catch (e) {
+      resultBox.style.color = "#ef4444";
+      resultBox.textContent = "❌ Помилка з'єднання із сервером.";
+    }
+    return true;
+  });
 }
 
 loadMenu();

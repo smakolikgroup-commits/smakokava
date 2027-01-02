@@ -6,10 +6,8 @@
   <title>Smakokava — Замовлення та Лояльність</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cloudflare.com"></script>
-
   <link rel="stylesheet" href="tma.css" />
 </head>
-
 <body>
 
 <header>
@@ -60,6 +58,16 @@
   </div>
 </section>
 
+<section id="tab-barista" class="tab">
+  <div class="loyalty-box">
+    <h2>📷 Каса / Сканер QR</h2>
+    <p class="hint-text">Відскануйте QR-код гостя для нарахування штампа або видачі 6-ї кави</p>
+    <button class="submit-btn" onclick="openQrScanner(false)">➕ Нарахувати +1 штамп</button>
+    <button class="submit-btn" style="background: #10b981; margin-top: 10px;" onclick="openQrScanner(true)">🎁 Видати 6-ту каву (списати 5)</button>
+    <div id="scan-result" style="margin-top: 16px; font-weight: 600;"></div>
+  </div>
+</section>
+
 <nav>
   <button class="active" onclick="switchTab('menu', this)">
     <span class="icon">☕</span>
@@ -72,6 +80,10 @@
   <button onclick="switchTab('loyalty', this)">
     <span class="icon">🎁</span>
     <span>Бонуси</span>
+  </button>
+  <button id="nav-barista-btn" style="display: none;" onclick="switchTab('barista', this)">
+    <span class="icon">📷</span>
+    <span>Каса</span>
   </button>
 </nav>
 
