@@ -2,7 +2,7 @@ const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
-const API_BASE_URL = "https://smakokava-api.onrender.com";
+const API_BASE_URL = "https://onrender.com";
 
 let userProfile = { bonus_stamps: 0, qr_token: "", role: "client" };
 let cart = [];
@@ -54,22 +54,27 @@ function updateLoyaltyUI() {
   document.getElementById("header-stamps").textContent = `Штампи: ${stamps}/5`;
 
   const grid = document.getElementById("stamps-grid");
-  grid.innerHTML = "";
-  for (let i = 1; i <= 5; i++) {
-    const div = document.createElement("div");
-    div.className = "stamp" + (i <= stamps ? " filled" : "");
-    div.textContent = i <= stamps ? "☕" : i;
-    grid.appendChild(div);
+  if (grid) {
+    grid.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      const div = document.createElement("div");
+      div.className = "stamp" + (i <= stamps ? " filled" : "");
+      div.textContent = i <= stamps ? "☕" : i;
+      grid.appendChild(div);
+    }
   }
 
   const qrContainer = document.getElementById("qrcode");
-  qrContainer.innerHTML = "";
-  if (userProfile.qr_token) {
-    new QRCode(qrContainer, { text: userProfile.qr_token, width: 170, height: 170 });
+  if (qrContainer) {
+    qrContainer.innerHTML = "";
+    if (userProfile.qr_token && typeof QRCode !== "undefined") {
+      new QRCode(qrContainer, { text: userProfile.qr_token, width: 170, height: 170 });
+    }
   }
 
-  if (userProfile.role === "admin" || userProfile.role === "barista") {
-    document.getElementById("nav-barista-btn").style.display = "flex";
+  const baristaBtn = document.getElementById("nav-barista-btn");
+  if (baristaBtn && (userProfile.role === "admin" || userProfile.role === "barista")) {
+    baristaBtn.style.display = "flex";
   }
 }
 async function loadMenu(attempt = 1) {
@@ -157,6 +162,7 @@ function updateCartBadge() {
   const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
   document.getElementById("nav-cart-label").textContent = totalCount > 0 ? `Кошик (${totalCount})` : "Кошик";
 }
+
 function renderCart() {
   const container = document.getElementById("cart-items");
   const form = document.getElementById("order-form");
