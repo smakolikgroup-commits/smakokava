@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smakokava — Замовлення та Лояльність</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cloudflare.com"></script>
+
+  <link rel="stylesheet" href="tma.css" />
+</head>
+
+<body>
+
+<header>
+  <h1>☕ Smakokava</h1>
+  <div class="stamps-badge" id="header-stamps">Штампи: 0/5</div>
+</header>
+
+<section id="tab-menu" class="tab active">
+  <div id="menu-container">Завантаження меню...</div>
+</section>
+
+<section id="tab-cart" class="tab">
+  <h2 class="section-title">Ваше замовлення</h2>
+  <div id="cart-items">Кошик порожній</div>
+
+  <div id="order-form" style="display: none;">
+    <div class="form-group">
+      <label for="pickup-time">Коли заберете?</label>
+      <select id="pickup-time">
+        <option value="Через 10 хв">Через 10 хвилин</option>
+        <option value="Через 15 хв">Через 15 хвилин</option>
+        <option value="Через 20 хв">Через 20 хвилин</option>
+        <option value="Через 30 хв">Через 30 хвилин</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="order-comment">Побажання (молоко, цукор, сироп)</label>
+      <input type="text" id="order-comment" placeholder="Наприклад: без цукру, кориця" maxlength="200" />
+    </div>
+
+    <div class="checkbox-row" id="free-coffee-box" style="display: none;">
+      <input type="checkbox" id="use-free-coffee" onchange="renderCart()" />
+      <label for="use-free-coffee">🎁 Використати 6-ту каву в подарунок (5 штампів)</label>
+    </div>
+
+    <button class="submit-btn" id="submit-order-btn" onclick="submitOrder()">Оформити замовлення</button>
+  </div>
+</section>
+
+<section id="tab-loyalty" class="tab">
+  <div class="loyalty-box">
+    <h2>6-та кава в подарунок!</h2>
+    <p class="hint-text">Покажіть QR-код баристі на касі при покупці</p>
+    <div class="stamps-grid" id="stamps-grid"></div>
+    <div id="qrcode"></div>
+    <p class="small-hint">Код оновлюється автоматично для безпеки</p>
+  </div>
+</section>
+
+<nav>
+  <button class="active" onclick="switchTab('menu', this)">
+    <span class="icon">☕</span>
+    <span>Меню</span>
+  </button>
+  <button onclick="switchTab('cart', this)">
+    <span class="icon">🛍</span>
+    <span id="nav-cart-label">Кошик</span>
+  </button>
+  <button onclick="switchTab('loyalty', this)">
+    <span class="icon">🎁</span>
+    <span>Бонуси</span>
+  </button>
+</nav>
+
+<script src="tma.js"></script>
+</body>
+</html>
